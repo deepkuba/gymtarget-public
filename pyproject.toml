@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gymtarget"
+version = "0.1.0"
+description = "Strength-training analysis and workout planning"
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+dynamic = ["dependencies"]
+
+[project.optional-dependencies]
+dev = ["build>=1.2", "wheel", "setuptools>=77"]
+
+[project.scripts]
+gymtarget = "app:run_server"
+
+[tool.setuptools]
+packages = ["assets"]
+py-modules = ["analysis_core", "app", "companion_handoff", "exercise_identity", "exercise_media", "file_locking", "fit_workout_file", "garmin_ble_transport", "garmin_companion", "garmin_service", "garmin_workout_export", "install_garmin_companion", "main", "mcp_audit", "mcp_auth", "mcp_config", "mcp_garmin_activities", "mcp_garmin_weight", "mcp_garmin_workouts", "mcp_oauth", "mcp_oauth_app", "mcp_rate_limits", "mcp_server", "mcp_tokens", "mcp_workout_models", "muscle_metrics", "muscle_recovery", "routines", "user_storage", "workout_drafts", "workout_naming", "workout_repository", "workout_services"]
+include-package-data = true
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+
+[tool.setuptools.package-data]
+assets = ["*.png", "*.svg", "exercise-illustrations/SOURCE.md", "exercise-illustrations/*/*.webp"]
